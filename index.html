@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Symptom-Based Disease Predictor (ML)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="container">
+      <h1>Symptom-Based Disease Predictor</h1>
+      <p>Machine Learning classification using Bernoulli Naive Bayes trained on symptom records.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="disclaimer-box">
+      <strong>Medical Disclaimer:</strong> This tool is built for academic and educational demonstration only. It does not provide medical diagnosis or replace a qualified physician.
+    </div>
+
+    <div class="model-bar" id="modelStats">
+      Training model...
+    </div>
+
+    <section class="card">
+      <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search symptoms (e.g., fever, cough, headache)..." autocomplete="off">
+        <button type="button" id="clearBtn" class="btn-secondary">Clear All</button>
+      </div>
+
+      <div id="selectedBar" class="selected-bar hidden">
+        <span>Selected Features (<span id="selectedCount">0</span>):</span>
+        <div id="selectedTags" class="tag-list"></div>
+      </div>
+
+      <form id="symptomForm">
+        <div id="symptomGrid" class="symptom-grid"></div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Predict Condition</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="resultsSection" class="card hidden">
+      <h2>Predicted Conditions</h2>
+      <p class="subtext">Ranked by posterior probability P(Disease | Symptoms) computed via Naive Bayes.</p>
+      <div id="resultsList" class="results-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Symptom-Based Disease Predictor &mdash; Bernoulli Naive Bayes Classification Project</p>
+    </div>
+  </footer>
+
+  <script src="dataset.js"></script>
+  <script src="naive_bayes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
